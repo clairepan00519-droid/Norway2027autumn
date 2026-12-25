@@ -3121,3 +3121,12 @@ html body .nw-hero .nw-hero-dates .hd-range,html body .nw-hero .nw-hero-dates sm
 /* 標頭高度依標頭本身的寬度（不是整個瀏覽器視窗），電腦版手機預覽框才不會被拉長 */
 html body .app{container-type:inline-size;}
 html body .header.nw-hero{min-height:max(calc(100cqw / 1.42),330px)!important;}
+
+/* nw20：儲存空間 */
+.st-total{margin:0 0 8px;font-size:17px;}.st-bar{height:12px;margin-bottom:14px;background:var(--line);border-radius:6px;overflow:hidden;}.st-bar i{display:block;height:100%;background:var(--blue);}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.st-row b,.st-row small{display:block;}.st-row b{font-size:17px;}.st-row small{font-size:14.5px;color:var(--ink-soft);}
+.st-row button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--blue);border-radius:10px;background:none;color:var(--blue);font:inherit;font-size:15px;}
+#storagePanel [data-tidy]{min-height:52px;background:var(--blue)!important;color:#fff!important;font-size:17px!important;}
+#storagePanel .sheet-note{font-size:14.5px;margin-top:10px;}
+#storagePanel h4{font-family:inherit;font-size:16px;}
