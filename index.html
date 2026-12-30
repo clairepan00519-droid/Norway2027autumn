@@ -32,8 +32,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Huninn&family=Iansui&family=Cactus+Classical+Serif&family=Chiron+Hei+HK:wght@400;700&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=nw22">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Huninn&family=Iansui&family=Cactus+Classical+Serif&family=Chiron+Hei+HK:wght@400;700&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=nw24">
 <link rel="stylesheet" href="splash.css?v=nw22">
 </head>
 <body class="family-locked">
@@ -41,11 +41,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <button class="splash__skip" type="button">略過</button>
   <div class="splash__stage">
     <div class="splash__sun"></div>
-    <img class="splash__bird splash__bird--travel" src="images/splash-travel.webp" alt="呆維拖著行李出發">
+    <img class="splash__bird splash__bird--travel" loading="lazy" src="images/splash-travel.webp" alt="呆維拖著行李出發">
     <div class="splash__map-wrap">
-      <img class="splash__bird splash__bird--map" src="images/splash-wave.webp" alt="呆維揮手打招呼">
+      <img class="splash__bird splash__bird--map" loading="lazy" src="images/splash-wave.webp" alt="呆維揮手打招呼">
     </div>
-    <img class="splash__bird splash__bird--wakeup" src="images/splash-coffee.webp" alt="呆維在峽灣邊喝咖啡">
+    <img class="splash__bird splash__bird--wakeup" loading="lazy" src="images/splash-coffee.webp" alt="呆維在峽灣邊喝咖啡">
     <i class="flake flake--1"></i><i class="flake flake--2"></i><i class="flake flake--3"></i><i class="flake flake--4"></i><i class="flake flake--5"></i>
     <div class="splash__title"><strong>狐光漫遊</strong><span>在峽灣慢行，等一場北方的光</span></div>
   </div>
@@ -357,7 +357,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <script src="config.js?v=nw22"></script>
 <script src="storage.js?v=nw22"></script>
-<script src="app.js?v=nw23"></script>
+<script src="daymap.js?v=nw24"></script>
+<script src="app.js?v=nw24"></script>
 
 </body>
 </html>
