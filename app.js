@@ -1734,6 +1734,7 @@ function transportPlanHTML(dayIdx){
 }
 
 function setActiveDay(i) {
+  document.getElementById('dayContent').style.minHeight='';
   if(typeof closeSpotDetail==='function')closeSpotDetail();
   activeDay = i;
   renderDayChips();
@@ -2170,7 +2171,7 @@ function renderDayContent(){
   restoreOpenSpotCards();
   try{if(typeof renderStayOverview==='function')renderStayOverview();}catch(e){}
   if(Math.abs(window.scrollY-previousScrollY)>2){
-    requestAnimationFrame(()=>window.scrollTo({top:previousScrollY, behavior:'auto'}));
+    window.scrollTo({top:previousScrollY,behavior:'instant'});
   }
 }
 
@@ -3613,7 +3614,7 @@ const TENKI_LINKS={
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nw24-2026-12-30';
+const APP_VERSION='nw25-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('norway_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -4063,12 +4064,18 @@ function renderDayTools(){
   el.innerHTML=tools.map(([t,l])=>`<button type="button" class="day-tool t-${t}${isOn(t)?' active':''}" data-type="${t}" aria-pressed="${isOn(t)}" onclick="goDayTool('${t}')">${l}</button>`).join('')+`<button type="button" class="day-tool nw-search-btn${searchOpen?' active':''}" aria-label="搜尋全部行程" onclick="toggleSearch()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>`;
 }
 function toggleSearch(force){const b=document.getElementById('mobileSearch');if(!b)return;const show=typeof force==='boolean'?force:b.hidden;b.hidden=!show;renderDayTools();if(show)setTimeout(()=>document.getElementById('globalSearchMobile')?.focus(),50);else runGlobalSearch('');}
+/* 換分頁籤時畫面留在原地：籤條的位置不動，只換下面的內容 */
 function goDayTool(t){
-  setTab('itinerary');
-  if(typeof activeDay!=='number'){activeDay=lastNumericDay;renderDayChips();renderDayContent();}
-  if(t==='itinerary'){switchSubTab(activeDay,'main');const h=document.getElementById('dayScroll');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const top=()=>document.getElementById('dayTools')?.getBoundingClientRect().top;
+  const here=document.getElementById('view-itinerary').classList.contains('active')&&typeof activeDay==='number',at=here?top():null;
+  if(!here){setTab('itinerary');if(typeof activeDay!=='number'){activeDay=lastNumericDay;renderDayChips();renderDayContent();}}
+  /* 新內容比較短時頁面會縮短，先撐住高度才不會被往上拉 */
+  const box=document.getElementById('dayContent');
+  if(here)box.style.minHeight=Math.ceil(innerHeight-box.getBoundingClientRect().top)+'px';
   const cur=activeSubTabStore[activeDay]||'main';
-  switchSubTab(activeDay,cur===t?'main':t);
+  switchSubTab(activeDay,t==='itinerary'||cur===t?'main':t);
+  if(at==null){document.getElementById('dayTools')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const now=top();if(now!=null&&Math.abs(now-at)>1)window.scrollTo({top:scrollY+now-at,behavior:'instant'});
 }
 function toggleDayTool(t){goDayTool(t);}
 
